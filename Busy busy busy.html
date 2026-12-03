@@ -1,0 +1,775 @@
+
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Δεν προλαβαίνω τίποτα! | Ελληνικά Α2</title>
+<style>
+:root{
+--blue:#235e85;--dark:#233746;--bg:#f2f5f8;
+--line:#d5e2eb;--light:#eaf3f9;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:var(--bg);color:var(--dark);
+font:17px/1.65 Arial,Helvetica,sans-serif;
+}
+header{
+padding:28px 20px;background:#163e5b;
+color:white;text-align:center;
+}
+header h1{
+font-size:clamp(27px,4vw,40px);
+line-height:1.2;margin:8px auto;max-width:850px;
+}
+header p{color:#d9e8f2;margin:6px}
+main{max-width:970px;margin:auto;padding:22px}
+section{
+display:none;background:white;
+padding:clamp(20px,4vw,36px);
+border-radius:16px;
+box-shadow:0 3px 18px #18364b12;
+}
+section.active{display:block}
+h2{color:var(--blue);font-size:28px;line-height:1.3}
+h3{font-size:21px;margin-bottom:9px}
+p{margin:12px 0}
+.small{font-size:14px;color:#61798a}
+.photo{
+width:100%;height:255px;object-fit:cover;
+border-radius:12px;background:#dce7ee;
+}
+.story{
+background:var(--light);border-radius:11px;
+padding:18px;margin:17px 0;
+}
+.dialog{
+border-left:4px solid #2785b8;
+background:#f3f8fb;padding:14px;margin:14px 0;
+}
+.task{
+border:1px solid var(--line);
+border-radius:12px;padding:18px;margin:19px 0;
+}
+button{
+font:inherit;background:var(--blue);color:white;
+border:0;border-radius:9px;padding:11px 17px;
+cursor:pointer;
+}
+button:hover{filter:brightness(1.09)}
+button:disabled{opacity:.35}
+.secondary{background:#e5eff5;color:#194c6d}
+button:focus-visible{outline:3px solid #e6b14a;outline-offset:2px}
+.choice{
+display:block;width:100%;text-align:left;
+background:white;color:var(--dark);
+border:2px solid var(--line);
+border-radius:11px;padding:13px;margin:10px 0;
+}
+.choice.selected{background:#e4f4ff;border-color:#167db4}
+.choice b{color:#174f74}
+.cards{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:12px;margin:18px 0;
+}
+.cards.two{grid-template-columns:repeat(2,1fr)}
+.house{
+background:white;border:2px solid var(--line);
+border-radius:12px;overflow:hidden;
+cursor:pointer;color:var(--dark);padding:0;
+text-align:left;
+}
+.house.selected{
+border-color:#1684be;
+box-shadow:0 0 0 2px #1684be35;
+}
+.house img{
+width:100%;height:160px;object-fit:cover;display:block;
+}
+.house .inside{padding:13px;font-size:15px}
+.house strong{display:block;font-size:17px}
+.house small{display:block;color:#647786}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{
+border-bottom:1px solid var(--line);
+padding:10px;text-align:left;vertical-align:top;
+}
+.teacher{
+display:none;background:#fff5e4;
+border-left:4px solid #d19a35;
+padding:17px;margin:18px 0;border-radius:9px;
+}
+body.teacher-on .teacher{display:block}
+.help{
+display:none;background:#eaf7ed;
+border-radius:10px;padding:15px;margin:12px 0;
+}
+textarea,input[type=text]{
+width:100%;font:inherit;border:1px solid #b5c8d5;
+border-radius:8px;padding:11px;margin:7px 0;
+}
+textarea{min-height:110px;resize:vertical}
+.radio{
+display:block;padding:9px 0;cursor:pointer;
+}
+.radio input{margin-right:10px}
+.nav{
+display:flex;justify-content:space-between;
+gap:12px;margin:24px 0;
+}
+#progress{
+height:8px;background:#dce7ef;
+border-radius:9px;overflow:hidden;margin:18px 0;
+}
+#bar{
+height:100%;background:#2384b7;
+transition:width .2s;width:14%;
+}
+.tag{
+display:inline-block;background:#e5eef5;
+padding:4px 11px;border-radius:25px;
+font-size:13px;margin:5px 4px 5px 0;
+}
+.verb-table{font-size:14px}
+.verb-table td,.verb-table th{padding:8px 6px}
+footer{
+text-align:center;font-size:12px;
+color:#64798a;padding:23px;
+}
+@media(max-width:650px){
+.cards,.cards.two{grid-template-columns:1fr}
+.house img{height:190px}
+.photo{height:210px}
+}
+@media print{
+section{display:block!important;box-shadow:none;break-after:page}
+header,.nav,#toolbar,#progress,button,.teacher{display:none!important}
+body{background:white}
+}
+</style>
+</head>
+<body>
+
+<header>
+<p>ΕΛΛΗΝΙΚΑ Α2 · ΔΙΑΔΡΑΣΤΙΚΗ ΕΠΑΝΑΛΗΨΗ</p>
+<h1>Δεν προλαβαίνω τίποτα!</h1>
+<p>Ταξίδια, meetings, σπίτια και μια εβδομάδα γεμάτη εκπλήξεις.</p>
+</header>
+
+<main>
+<div id="toolbar">
+<span class="tag">60–70 λεπτά</span>
+<span class="tag">Αόριστος</span>
+<span class="tag">Μέλλοντας</span>
+<span class="tag">Υποτακτική</span>
+<br>
+<button class="secondary" onclick="teacherMode()">
+🎓 Οδηγίες καθηγήτριας
+</button>
+<button class="secondary" onclick="window.print()">
+Εκτύπωση
+</button>
+<button class="secondary" onclick="toggleHelp('verbs')">
+📖 Θυμάσαι τα ρήματα;
+</button>
+</div>
+
+<div id="verbs" class="help">
+<h3>Μικρή βοήθεια με τα ρήματα</h3>
+<table class="verb-table">
+<thead>
+<tr><th>Ενεστώτας</th><th>Αόριστος</th><th>Μέλλοντας</th><th>Υποτακτική</th></tr>
+</thead>
+<tbody>
+<tr><td>πηγαίνω</td><td>πήγα</td><td>θα πάω</td><td>να πάω</td></tr>
+<tr><td>έρχομαι</td><td>ήρθα</td><td>θα έρθω</td><td>να έρθω</td></tr>
+<tr><td>βλέπω</td><td>είδα</td><td>θα δω</td><td>να δω</td></tr>
+<tr><td>λέω</td><td>είπα</td><td>θα πω</td><td>να πω</td></tr>
+<tr><td>παίρνω</td><td>πήρα</td><td>θα πάρω</td><td>να πάρω</td></tr>
+<tr><td>βρίσκω</td><td>βρήκα</td><td>θα βρω</td><td>να βρω</td></tr>
+<tr><td>τρώω</td><td>έφαγα</td><td>θα φάω</td><td>να φάω</td></tr>
+<tr><td>πίνω</td><td>ήπια</td><td>θα πιω</td><td>να πιω</td></tr>
+<tr><td>φεύγω</td><td>έφυγα</td><td>θα φύγω</td><td>να φύγω</td></tr>
+<tr><td>μένω</td><td>έμεινα</td><td>θα μείνω</td><td>να μείνω</td></tr>
+<tr><td>αγοράζω</td><td>αγόρασα</td><td>θα αγοράσω</td><td>να αγοράσω</td></tr>
+<tr><td>πουλάω</td><td>πούλησα</td><td>θα πουλήσω</td><td>να πουλήσω</td></tr>
+<tr><td>κάνω</td><td>έκανα</td><td>θα κάνω</td><td>να κάνω</td></tr>
+</tbody>
+</table>
+<p>Προσπάθησε πρώτα μόνος σου. Χρησιμοποίησε τον πίνακα όταν χρειάζεται.</p>
+</div>
+
+<div id="progress"><div id="bar"></div></div>
+<p id="counter" class="small"></p>
+
+<!-- SCENE 1 -->
+<section id="s0" class="active">
+<img class="photo"
+src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1200"
+alt="Αεροπλάνο">
+<h2>1. Μια πτήση που δεν έγινε ποτέ!</h2>
+<p class="small">10–12 λεπτά · Αόριστος και ταξίδια</p>
+
+<div class="story">
+Είναι Δευτέρα πρωί. Ο Άλεξ πρέπει να ταξιδέψει στη Γερμανία για ένα σημαντικό συνέδριο.
+
+Έφυγε νωρίς από το σπίτι, αλλά στον δρόμο για το αεροδρόμιο είχε φοβερό μποτιλιάρισμα.
+
+Το ταξί καθυστέρησε και ο Άλεξ έχασε την πτήση του!
+</div>
+
+<div class="dialog">
+<b>Ελένη:</b> Έλα, Άλεξ! Πού είσαι; Έφτασες στη Γερμανία;
+<br><br>
+<b>Άλεξ:</b> Όχι ακόμα! Έχασα την πτήση μου!
+<br><br>
+<b>Ελένη:</b> Τι έγινε; Και τώρα τι θα κάνεις;
+</div>
+
+<div class="task">
+<h3>🎯 Αποστολή 1 — Βρες μια λύση!</h3>
+<p>Διάλεξε τι θα κάνεις και εξήγησε την απόφασή σου.</p>
+
+<button class="choice" data-flight="later" onclick="chooseFlight('later')">
+✈️ Θα πάρω την επόμενη πτήση.
+</button>
+<button class="choice" data-flight="tomorrow" onclick="chooseFlight('tomorrow')">
+📅 Θα ταξιδέψω αύριο.
+</button>
+<button class="choice" data-flight="online" onclick="chooseFlight('online')">
+💻 Θα προσπαθήσω να παρακολουθήσω το συνέδριο online.
+</button>
+
+<div id="flightResult" class="story"></div>
+</div>
+
+<div class="task">
+<h3>💬 Από την ιστορία στην πραγματική ζωή</h3>
+<p>Έχεις χάσει ποτέ κάποια πτήση; Τι συνέβη;</p>
+<p>Πόσες ώρες πριν από την πτήση φτάνεις συνήθως στο αεροδρόμιο;</p>
+<p>Τι κάνεις όταν πρέπει να περιμένεις πολλές ώρες;</p>
+<p>Προτιμάς να δουλεύεις, να διαβάζεις ή να πηγαίνεις στα καταστήματα;</p>
+<p>Ποιο ήταν το πιο κουραστικό ταξίδι που έκανες;</p>
+</div>
+
+<div class="task">
+<h3>🔄 Από το χθες στο αύριο</h3>
+<p>Πες τρία πράγματα που έκανες στο τελευταίο ταξίδι σου.</p>
+<p>Τώρα πες δύο πράγματα που θα κάνεις στο επόμενο.</p>
+</div>
+
+<div class="teacher">
+<b>Για την καθηγήτρια:</b>
+Ακολούθησε τις πραγματικές εμπειρίες του μαθητή.
+Δούλεψε τους τύπους έφτασα, έχασα, πήρα, βρήκα, έφυγα, περίμενα.
+Απόφυγε να διακόπτεις συνεχώς.
+</div>
+</section>
+
+<!-- SCENE 2 -->
+<section id="s1">
+<img class="photo"
+src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200"
+alt="Σύγχρονο σπίτι">
+<h2>2. Το σπίτι των ονείρων μου… ή μήπως όχι;</h2>
+<p class="small">15 λεπτά · Σύγκριση, πλεονεκτήματα, μειονεκτήματα</p>
+
+<div class="story">
+Ο Άλεξ έχει πουλήσει το παλιό του σπίτι και θέλει να αγοράσει ένα καινούριο.
+
+Ο μεσίτης τού στέλνει τρεις επιλογές.
+
+Ποιο σπίτι είναι καλύτερο για κάποιον που ταξιδεύει πολύ και δουλεύει πολλές ώρες;
+</div>
+
+<div class="cards">
+<button class="house" data-house="A" onclick="chooseHouse('A')">
+<img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?w=600" alt="Διαμέρισμα">
+<div class="inside">
+<strong>Σπίτι Α</strong>
+75 τ.μ. · 320.000 €
+<small>Στο κέντρο, κοντά στη δουλειά</small>
+</div>
+</button>
+
+<button class="house" data-house="B" onclick="chooseHouse('B')">
+<img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=600" alt="Μεγάλο σπίτι">
+<div class="inside">
+<strong>Σπίτι Β</strong>
+140 τ.μ. · 410.000 €
+<small>Μεγάλο σπίτι με κήπο, στα προάστια</small>
+</div>
+</button>
+
+<button class="house" data-house="C" onclick="chooseHouse('C')">
+<img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600" alt="Εσωτερικό σπιτιού">
+<div class="inside">
+<strong>Σπίτι Γ</strong>
+110 τ.μ. · 260.000 €
+<small>Παλαιότερο, χρειάζεται επισκευές</small>
+</div>
+</button>
+</div>
+
+<p class="small">Οι τιμές και τα χαρακτηριστικά είναι υποθετικά.</p>
+
+<div class="task">
+<h3>🏠 Αποστολή 2 — Σύγκρινε τα σπίτια!</h3>
+<p>Ποιο σπίτι προτιμάς; Γιατί;</p>
+<p>Ποια είναι τα πλεονεκτήματα και τα μειονεκτήματά του;</p>
+<p>Ποιο είναι μεγαλύτερο; Ποιο είναι πιο οικονομικό;</p>
+<p>Ποιο σπίτι είναι καλύτερο για κάποιον που δουλεύει από το σπίτι;</p>
+
+<div id="houseResult" class="story"></div>
+</div>
+
+<div class="dialog">
+<b>Μεσίτης:</b> Το σπίτι που διαλέξατε έχει και κάποια μειονεκτήματα. Γιατί πιστεύετε ότι είναι η καλύτερη επιλογή;
+</div>
+
+<div class="task">
+<h3>💬 Η δική σου εμπειρία</h3>
+<p>Τι σου άρεσε περισσότερο στο καινούριο σου σπίτι;</p>
+<p>Ποια ήταν τα μειονεκτήματα του προηγούμενου σπιτιού;</p>
+<p>Ήταν δύσκολο να πουλήσεις το παλιό σπίτι;</p>
+<p>Τι αγόρασες για το καινούριο σπίτι;</p>
+<p>Τι πρέπει ακόμα να κάνεις;</p>
+<p>Τι θα ήθελες να αλλάξεις στο μέλλον;</p>
+</div>
+
+<button onclick="document.getElementById('houseTwist').hidden=false">
+📞 Ένα τηλεφώνημα από τον μεσίτη!
+</button>
+
+<div id="houseTwist" class="story" hidden>
+<b>Μεσίτης:</b> Έχω καλά νέα! Ο ιδιοκτήτης δέχτηκε την προσφορά σας!
+
+Αλλά πρέπει να συναντηθούμε σήμερα στις τέσσερις.
+
+<p><b>Το πρόβλημα:</b> Στις τέσσερις έχεις ένα σημαντικό meeting με έναν πελάτη.</p>
+
+<p><b>Τι θα κάνεις;</b> Ποιον θα πάρεις τηλέφωνο; Τι θα του πεις;</p>
+</div>
+
+<div class="teacher">
+<b>Για την καθηγήτρια:</b>
+Η σύγκριση είναι ο βασικός στόχος αυτής της σκηνής.
+Δώσε χώρο σε ουσιαστική αιτιολόγηση: πιο μεγάλο, πιο οικονομικό, πιο ήσυχο, καλύτερο, χειρότερο.
+Μετά πέρασε φυσικά από την προσωπική εμπειρία του στον μέλλοντα και στην υποτακτική.
+</div>
+</section>
+
+<!-- SCENE 3 -->
+<section id="s2">
+<img class="photo"
+src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=1200"
+alt="Επαγγελματικό γραφείο">
+<h2>3. Τρία meetings και κανένας ελεύθερος χρόνος!</h2>
+<p class="small">10–12 λεπτά · Μέλλοντας και υποτακτική</p>
+
+<div class="story">
+Είναι Τετάρτη πρωί.
+
+Ο Άλεξ έχει πολλές συναντήσεις στη δουλειά και πρέπει να μιλήσει με τον μεσίτη.
+
+Δυστυχώς, δύο σημαντικές συναντήσεις είναι την ίδια ώρα!
+</div>
+
+<div class="task">
+<h3>📅 Το πρόγραμμα της ημέρας</h3>
+<table>
+<tr><th>Ώρα</th><th>Υποχρέωση</th></tr>
+<tr><td>09:00</td><td>Συνάντηση με συναδέλφους</td></tr>
+<tr><td>11:30</td><td>Τηλεφώνημα με πελάτη</td></tr>
+<tr><td>16:00</td><td>Σημαντικό meeting</td></tr>
+<tr><td>16:00</td><td>Ραντεβού με τον μεσίτη</td></tr>
+<tr><td>18:30</td><td>Προετοιμασία για το επόμενο ταξίδι</td></tr>
+</table>
+</div>
+
+<div class="task">
+<h3>🎯 Αποστολή 3 — Άλλαξε το πρόγραμμα!</h3>
+<p>Πρέπει να αποφασίσεις τι θα κάνεις.</p>
+
+<button class="choice" data-meeting="client" onclick="chooseMeeting('client')">
+Θα αλλάξω την ώρα της συνάντησης με τον πελάτη.
+</button>
+<button class="choice" data-meeting="agent" onclick="chooseMeeting('agent')">
+Θα ζητήσω από τον μεσίτη άλλο ραντεβού.
+</button>
+<button class="choice" data-meeting="colleague" onclick="chooseMeeting('colleague')">
+Θα ζητήσω βοήθεια από έναν συνάδελφο.
+</button>
+
+<div id="meetingResult" class="story"></div>
+</div>
+
+<div class="dialog">
+<b>Συνάδελφος:</b> Μπορείς να κάνεις εσύ τη συνάντηση με τον πελάτη; Εγώ πρέπει να φύγω νωρίτερα.
+</div>
+
+<div class="task">
+<h3>💬 Μίλησε για τη δική σου δουλειά</h3>
+<p>Πόσες συναντήσεις έχεις συνήθως κάθε μέρα;</p>
+<p>Προτιμάς τις online συναντήσεις ή τις συναντήσεις από κοντά;</p>
+<p>Έχεις χρειαστεί ποτέ να ακυρώσεις ένα σημαντικό meeting;</p>
+<p>Τι κάνεις όταν έχεις πάρα πολλές υποχρεώσεις;</p>
+<p>Τι πρέπει να τελειώσεις αυτή την εβδομάδα;</p>
+</div>
+
+<div class="teacher">
+<b>Για την καθηγήτρια:</b>
+Στόχοι: θα τηλεφωνήσω, θα αλλάξω, πρέπει να μιλήσω, θέλω να κανονίσω, μπορώ να συναντήσω.
+Δώσε δεύτερη εναλλακτική αν η πρώτη του λύση είναι πολύ εύκολη.
+</div>
+</section>
+
+<!-- SCENE 4 -->
+<section id="s3">
+<img id="problemPhoto" class="photo"
+src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1200"
+alt="Καθημερινές αγορές">
+<h2>4. Ένα ακόμη απρόοπτο!</h2>
+<p class="small">10 λεπτά · Παράπονο και πρακτική επικοινωνία</p>
+
+<p>Η εβδομάδα δεν έχει τελειώσει και κάτι καινούριο συμβαίνει!</p>
+
+<div class="task">
+<h3>Διάλεξε το απρόοπτο</h3>
+
+<button class="choice" data-problem="bag" onclick="chooseProblem('bag')">
+🧳 Η βαλίτσα μου δεν έφτασε!
+</button>
+<button class="choice" data-problem="jacket" onclick="chooseProblem('jacket')">
+🛍️ Το σακάκι είναι πολύ μικρό!
+</button>
+<button class="choice" data-problem="food" onclick="chooseProblem('food')">
+🍽️ Δεν παράγγειλα αυτό!
+</button>
+</div>
+
+<div class="story">
+<h3 id="problemTitle"></h3>
+<p id="problemDescription"></p>
+</div>
+
+<div class="task">
+<h3>🎭 Παιχνίδι ρόλων</h3>
+<p id="problemMission"></p>
+
+<button class="secondary" onclick="toggleHelp('employeeHelp')">
+Τι απαντά ο υπάλληλος;
+</button>
+<div id="employeeHelp" class="help">
+<p id="employeeSpeech"></p>
+</div>
+
+<p>Θα δεχτείς αυτή τη λύση ή θα ζητήσεις κάτι διαφορετικό;</p>
+</div>
+
+<button class="secondary" onclick="toggleHelp('languageHelp')">
+💡 Μικρή γλωσσική βοήθεια
+</button>
+<div id="languageHelp" class="help">
+<p id="languageHint"></p>
+</div>
+
+<div class="task">
+<h3>💬 Και στη δική σου ζωή;</h3>
+<p>Έχεις χάσει ποτέ τη βαλίτσα σου;</p>
+<p>Έχεις επιστρέψει ποτέ κάτι σε ένα κατάστημα;</p>
+<p>Έχεις κάνει ποτέ παράπονο σε εστιατόριο ή ξενοδοχείο;</p>
+<p>Τι έκανες και πώς λύθηκε το πρόβλημα;</p>
+</div>
+
+<div class="teacher">
+<b>Για την καθηγήτρια:</b>
+Παίξε τον ρόλο του υπαλλήλου.
+Μην προσφέρεις αμέσως την καλύτερη λύση.
+Δώσε μία εναλλακτική και άφησε τον μαθητή να εξηγήσει τι θέλει.
+</div>
+</section>
+
+<!-- SCENE 5 -->
+<section id="s4">
+<img class="photo"
+src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200"
+alt="Εστιατόριο">
+<h2>5. Επιτέλους, λίγος ελεύθερος χρόνος!</h2>
+<p class="small">10 λεπτά · Ελεύθερη συζήτηση</p>
+
+<div class="story">
+Είναι Παρασκευή βράδυ.
+
+Ο Άλεξ έχει τελειώσει τις περισσότερες υποχρεώσεις του.
+
+Η κοπέλα του τον παίρνει τηλέφωνο.
+</div>
+
+<div class="dialog">
+<b>Μαρία:</b> Πώς πήγε η εβδομάδα σου;
+
+Τελείωσες με το σπίτι;
+
+Και τι θα κάνεις το Σαββατοκύριακο;
+</div>
+
+<div class="task">
+<h3>💬 Ας μιλήσουμε!</h3>
+<p>Πες τι σου συνέβη αυτή την εβδομάδα.</p>
+<p>Ποιο ήταν το μεγαλύτερο πρόβλημα;</p>
+<p>Πώς το έλυσες;</p>
+<p>Τι πρέπει να κάνεις ακόμα;</p>
+<p>Τι θα κάνεις το Σαββατοκύριακο;</p>
+</div>
+
+<div class="dialog">
+<b>Μαρία:</b> Θέλεις να βγούμε με τους φίλους μας ή προτιμάς να μείνουμε σπίτι;
+</div>
+
+<div class="task">
+<h3>🎯 Η τελική σου απόφαση</h3>
+<button class="choice" data-weekend="friends" onclick="chooseWeekend('friends')">
+Να βγούμε με φίλους.
+</button>
+<button class="choice" data-weekend="home" onclick="chooseWeekend('home')">
+Να μείνουμε σπίτι και να ξεκουραστούμε.
+</button>
+<button class="choice" data-weekend="trip" onclick="chooseWeekend('trip')">
+Να κάνουμε μια μικρή εκδρομή.
+</button>
+<div id="weekendResult" class="story"></div>
+</div>
+
+<div class="task">
+<h3>Τελική προφορική πρόκληση</h3>
+<p>Πες τρία πράγματα που έκανες την προηγούμενη εβδομάδα.</p>
+<p>Πες τρία πράγματα που θα κάνεις την επόμενη.</p>
+<p>Πες τρία πράγματα που πρέπει να κάνεις πριν από το επόμενο ταξίδι.</p>
+</div>
+
+<div class="teacher">
+<b>Για την καθηγήτρια:</b>
+Κλείσε με αυθόρμητη αφήγηση.
+Μπορείς να σημειώσεις 3–4 επαναλαμβανόμενα λάθη και να επιστρέψεις σε αυτά χωρίς να διακόψεις τη συζήτηση.
+</div>
+</section>
+
+<!-- HOME REVIEW -->
+<section id="s5">
+<h2>6. Μικρή επανάληψη στο σπίτι</h2>
+<p class="small">10–15 λεπτά · Αυτοαξιολόγηση</p>
+<p>Συμπλήρωσε τις προτάσεις με τον σωστό τύπο.</p>
+<div id="quiz"></div>
+<button onclick="checkQuiz()">Έλεγχος απαντήσεων</button>
+<button class="secondary" onclick="resetQuiz()">Προσπάθησε ξανά</button>
+<h3 id="quizResult"></h3>
+
+<div class="task">
+<h3>✍️ Τελική πρόκληση</h3>
+<p>Γράψε λίγες προτάσεις για μια πολύ γεμάτη εβδομάδα στη ζωή σου.</p>
+<p>Τι έκανες; Ποια προβλήματα είχες; Τι θα κάνεις διαφορετικά την επόμενη φορά;</p>
+<textarea placeholder="Την προηγούμενη εβδομάδα..."></textarea>
+</div>
+</section>
+
+<div class="nav">
+<button class="secondary" id="prev" onclick="move(-1)">
+← Προηγούμενη
+</button>
+<button id="next" onclick="move(1)">
+Επόμενη →
+</button>
+</div>
+</main>
+
+<footer>
+Πρωτότυπο εκπαιδευτικό υλικό · Ελληνικά Α2<br>
+Οι φωτογραφίες φορτώνονται μέσω διαδικτύου.
+</footer>
+
+<script>
+let page=0;
+let selectedFlight="later";
+let selectedHouse="B";
+let selectedMeeting="agent";
+let selectedProblem="bag";
+let selectedWeekend="friends";
+
+const flightData={
+later:"Η επόμενη πτήση φεύγει σε πέντε ώρες. Πώς θα περάσεις την ώρα σου; Θα πας σε εστιατόριο; Θα δουλέψεις; Θα κάνεις αγορές;",
+tomorrow:"Υπάρχει πτήση αύριο το πρωί. Πρέπει να αλλάξεις την κράτηση του ξενοδοχείου και να ενημερώσεις τους συναδέλφους σου.",
+online:"Το συνέδριο δεν μεταδίδεται ολόκληρο online. Πρέπει να αποφασίσεις ποιες συναντήσεις μπορείς να κάνεις από απόσταση."
+};
+
+const houseData={
+A:"Πλεονεκτήματα: κοντά στη δουλειά, εύκολες μετακινήσεις. Μειονεκτήματα: μικρό, χωρίς κήπο. Γιατί θα το αγόραζες;",
+B:"Πλεονεκτήματα: μεγάλο, ήσυχο, με κήπο. Μειονεκτήματα: ακριβό και μακριά από τη δουλειά. Γιατί θα το αγόραζες;",
+C:"Πλεονεκτήματα: οικονομικότερο, αρκετά δωμάτια. Μειονεκτήματα: παλιό και χρειάζεται επισκευές. Γιατί θα το αγόραζες;"
+};
+
+const meetingData={
+client:"Ο πελάτης μπορεί να κάνει τη συνάντηση μία ώρα νωρίτερα. Πώς θα αλλάξεις το πρόγραμμά σου;",
+agent:"Ο μεσίτης δεν είναι διαθέσιμος αύριο. Τι άλλη ώρα θα του προτείνεις;",
+colleague:"Ο συνάδελφός σου μπορεί να βοηθήσει, αλλά θέλει να του εξηγήσεις τι πρέπει να κάνει."
+};
+
+const problemData={
+bag:{
+title:"Η βαλίτσα μου δεν έφτασε!",
+text:"Έφτασες στον προορισμό σου, αλλά η βαλίτσα σου δεν εμφανίστηκε. Αύριο έχεις σημαντικό συνέδριο και χρειάζεσαι καθαρά ρούχα.",
+mission:"Μίλησε στον υπάλληλο του αεροδρομίου. Εξήγησε τι έγινε και ρώτησε πότε θα έρθει η βαλίτσα σου.",
+employee:"Δεν ξέρουμε ακόμα πού βρίσκεται η βαλίτσα σας. Μπορεί να έρθει αύριο.",
+hint:"Έχασα τη βαλίτσα μου. Δεν την βρήκα όταν έφτασα. Μπορείτε να με βοηθήσετε;",
+photo:"https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1100"
+},
+jacket:{
+title:"Το σακάκι είναι πολύ μικρό!",
+text:"Αγόρασες ένα καινούριο σακάκι για το συνέδριο. Όταν γύρισες στο ξενοδοχείο, ανακάλυψες ότι είναι πολύ μικρό.",
+mission:"Πήγαινε πίσω στο κατάστημα. Εξήγησε τι αγόρασες, γιατί θέλεις να το αλλάξεις και τι μέγεθος χρειάζεσαι.",
+employee:"Έχουμε μεγαλύτερο μέγεθος, αλλά μόνο σε άλλο χρώμα.",
+hint:"Αγόρασα αυτό το σακάκι χθες, αλλά δεν μου κάνει. Θέλω να το αλλάξω.",
+photo:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1100"
+},
+food:{
+title:"Δεν παράγγειλα αυτό!",
+text:"Μετά από μια κουραστική ημέρα πήγες για φαγητό με έναν συνάδελφο. Παράγγειλες κοτόπουλο, αλλά ο σερβιτόρος έφερε ψάρι.",
+mission:"Κάνε ένα ευγενικό παράπονο. Πες τι παράγγειλες και τι θέλεις τώρα.",
+employee:"Συγγνώμη, έγινε λάθος. Το κοτόπουλο θα είναι έτοιμο σε είκοσι λεπτά.",
+hint:"Συγγνώμη, παράγγειλα κοτόπουλο, όχι ψάρι. Μπορείτε να μου φέρετε αυτό που ζήτησα;",
+photo:"https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1100"
+}
+};
+
+const weekendData={
+friends:"Η Μαρία συμφωνεί! Τώρα πρέπει να τηλεφωνήσεις στους φίλους σας και να κανονίσετε πού και πότε θα συναντηθείτε.",
+home:"Η Μαρία συμφωνεί, αλλά θέλει να μαγειρέψετε κάτι ιδιαίτερο. Τι θα αγοράσετε και τι θα ετοιμάσετε;",
+trip:"Η Μαρία συμφωνεί! Πού θα πάτε; Πότε θα φύγετε και τι πρέπει να πάρετε μαζί σας;"
+};
+
+function chooseFlight(x){
+selectedFlight=x;
+document.getElementById("flightResult").textContent=flightData[x];
+mark(".choice","flight",x);
+}
+function chooseHouse(x){
+selectedHouse=x;
+document.getElementById("houseResult").textContent=houseData[x];
+mark(".house","house",x);
+}
+function chooseMeeting(x){
+selectedMeeting=x;
+document.getElementById("meetingResult").textContent=meetingData[x];
+mark(".choice","meeting",x);
+}
+function chooseProblem(x){
+selectedProblem=x;
+const p=problemData[x];
+document.getElementById("problemTitle").textContent=p.title;
+document.getElementById("problemDescription").textContent=p.text;
+document.getElementById("problemMission").textContent=p.mission;
+document.getElementById("employeeSpeech").textContent=p.employee;
+document.getElementById("languageHint").textContent=p.hint;
+document.getElementById("problemPhoto").src=p.photo;
+document.getElementById("employeeHelp").style.display="none";
+document.getElementById("languageHelp").style.display="none";
+mark(".choice","problem",x);
+}
+function chooseWeekend(x){
+selectedWeekend=x;
+document.getElementById("weekendResult").textContent=weekendData[x];
+mark(".choice","weekend",x);
+}
+function mark(selector,attribute,value){
+document.querySelectorAll(selector+"[data-"+attribute+"]").forEach(el=>{
+el.classList.toggle("selected",el.dataset[attribute]===value);
+});
+}
+function teacherMode(){
+document.body.classList.toggle("teacher-on");
+}
+function toggleHelp(id){
+const e=document.getElementById(id);
+e.style.display=e.style.display==="block"?"none":"block";
+}
+function showPage(n){
+page=Math.max(0,Math.min(5,n));
+document.querySelectorAll("main section").forEach((s,i)=>{
+s.classList.toggle("active",i===page);
+});
+document.getElementById("counter").textContent="Σκηνή "+(page+1)+" από 6";
+document.getElementById("bar").style.width=((page+1)/6*100)+"%";
+document.getElementById("prev").disabled=page===0;
+document.getElementById("next").textContent=page===5?"Αρχή ↺":"Επόμενη →";
+window.scrollTo({top:0,behavior:"smooth"});
+}
+function move(step){
+if(page===5&&step===1)showPage(0);
+else showPage(page+step);
+}
+
+const questions=[
+["Χθες ______ (πηγαίνω) στο αεροδρόμιο.","πήγα"],
+["Ο Άλεξ ______ (χάνω) την πτήση του.","έχασε"],
+["Αύριο εγώ ______ (βλέπω) τον μεσίτη.","θα δω"],
+["Θέλω να ______ (αγοράζω) ένα καινούριο σπίτι.","αγοράσω"],
+["Χθες ______ (βρίσκω) ένα μεγαλύτερο διαμέρισμα.","βρήκα"],
+["Αύριο εμείς ______ (φεύγω) νωρίς.","θα φύγουμε"],
+["Πρέπει να ______ (παίρνω) τηλέφωνο τον πελάτη.","πάρω"],
+["Το Σάββατο ______ (τρώω) με τους φίλους μου. [Μέλλοντας]","θα φάω"],
+["Έχουμε τρεις ______ (συνάντηση) σήμερα.","συναντήσεις"],
+["Χθες ______ (έρχομαι) πολύ αργά στο σπίτι.","ήρθα"]
+];
+
+function buildQuiz(){
+const box=document.getElementById("quiz");
+questions.forEach((q,i)=>{
+const div=document.createElement("div");
+div.className="task";
+const label=document.createElement("label");
+label.textContent=(i+1)+". "+q[0];
+const inp=document.createElement("input");
+inp.type="text";inp.id="a"+i;inp.className="answer";
+const feedback=document.createElement("p");
+feedback.id="f"+i;
+div.append(label,inp,feedback);
+box.appendChild(div);
+});
+}
+function norm(s){
+return s.trim().toLocaleLowerCase("el-GR")
+.normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+.replace(/\s+/g," ");
+}
+function checkQuiz(){
+let correct=0;
+questions.forEach((q,i)=>{
+const answer=document.getElementById("a"+i).value;
+const ok=norm(answer)===norm(q[1]);
+if(ok)correct++;
+const f=document.getElementById("f"+i);
+f.textContent=ok?"✓ Σωστά!":"Σωστός τύπος: "+q[1];
+f.style.color=ok?"#237846":"#a34f24";
+});
+document.getElementById("quizResult").textContent=
+"Αποτέλεσμα: "+correct+" από "+questions.length;
+}
+function resetQuiz(){
+questions.forEach((q,i)=>{
+document.getElementById("a"+i).value="";
+document.getElementById("f"+i).textContent="";
+});
+document.getElementById("quizResult").textContent="";
+}
+
+chooseFlight("later");
+chooseHouse("B");
+chooseMeeting("agent");
+chooseProblem("bag");
+chooseWeekend("friends");
+buildQuiz();
+showPage(0);
+</script>
+</body>
+</html>

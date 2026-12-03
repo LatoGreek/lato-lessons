@@ -1,0 +1,495 @@
+
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LATO | Ένα τρελό Σαββατοκύριακο στην Ύδρα</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#eef3f5;color:#263944;font:17px/1.6 Arial,sans-serif}
+header{background:#205b75;color:white;text-align:center;padding:30px 15px}
+header small{letter-spacing:2px}
+h1{font-size:29px;margin:10px 0}
+h2,h3{color:#205b75}
+main{max-width:950px;margin:20px auto;padding:15px}
+.card{background:white;border-radius:18px;padding:25px;box-shadow:0 5px 25px #0001}
+button{font:inherit;cursor:pointer;background:white;border:1px solid #a9c1ce;border-radius:10px;padding:11px 16px;color:#205b75;margin:4px 0}
+button:hover{background:#e5f1f5}
+button:disabled{opacity:.35;cursor:default}
+.choice{display:block;width:100%;text-align:left}
+.selected{background:#d9edf5;border:2px solid #205b75}
+.primary{background:#205b75;color:white}
+.primary:hover{background:#17455b}
+.box{background:#edf5f8;padding:18px;border-radius:12px;margin:15px 0}
+.speak{background:#fff7e6;border-left:5px solid #dda749;padding:15px;margin:15px 0}
+.teacher{background:#f1edf6;padding:15px;border-radius:10px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+td,th{text-align:left;padding:9px;border-bottom:1px solid #d5e0e5}
+th{background:#edf5f8}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px}
+.progress{height:8px;background:#dce6eb;border-radius:8px;overflow:hidden}
+#bar{height:100%;background:#dfa74e;transition:width .3s}
+footer{text-align:center;color:#71838c;padding:20px;font-size:13px}
+.money{font-size:32px;font-weight:bold;color:#205b75}
+.product{display:flex;align-items:center;gap:12px;border-bottom:1px solid #ddd;padding:8px 0}
+.product span:first-child{flex:1}
+.product button{min-width:40px;padding:5px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:15px 0}
+.photo{background:#edf5f8;border-radius:12px;overflow:hidden;text-align:center}
+.photo img{width:100%;height:220px;object-fit:cover;display:block}
+.photo p{margin:8px;font-size:15px;font-weight:bold}
+.fallback{font-size:65px;padding:25px}
+.hidden{display:none}
+@media(max-width:600px){
+.card{padding:16px}
+h1{font-size:23px}
+.photo img{height:160px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<small>LATO · GREEK LANGUAGE AND CULTURE CENTRE</small>
+<h1>🏝️ Ένα τρελό Σαββατοκύριακο στην Ύδρα</h1>
+<div>Ένα καινούργιο σπίτι. Ένα πάρτι. Πολλές εκπλήξεις!</div>
+</header>
+
+<main>
+<div class="card">
+<small id="counter"></small>
+<div class="progress"><div id="bar"></div></div>
+<div id="scene"></div>
+<div class="nav">
+<button id="back" onclick="move(-1)">← Πίσω</button>
+<button id="next" class="primary" onclick="move(1)">Συνέχεια →</button>
+</div>
+</div>
+<footer>LATO · Greek Language and Culture Centre · A2</footer>
+</main>
+
+<script>
+
+const photoBase="https://images.unsplash.com/";
+
+const photos=[
+[
+["photo-1600210492486-724fe5c67fb0","Το καινούργιο σπίτι","🏠"],
+["photo-1503602642458-232111445657","Οι καρέκλες","🪑"],
+["photo-1600607687939-ce8a6c25118c","Το σπίτι","🛋️"]
+],
+[
+["photo-1600596542815-ffad4c1539a9","Ένα όμορφο σπίτι","🏡"]
+],
+[
+["photo-1489599849927-2ee91cede3ba","Η Μαρία — Σινεμά","🎬"],
+["photo-1514933651103-005eec06c04b","Ο Νίκος — Ποτό","🍹"],
+["photo-1517248135467-4c7edcad34c4","Η Ελένη — Ταβέρνα","🍽️"]
+],
+[
+["photo-1542838132-92c53300491e","Οι αγορές","🛒"],
+["photo-1547592180-85f173990554","Το φαγητό","🥗"]
+],
+[
+["photo-1580489944761-15a19d654956","Η Σάρα","👩"],
+["photo-1500648767791-00dcc994a43e","Ο Γιώργος","👨"],
+["photo-1534528741775-53994a69da69","Η Σοφί","👩"],
+["photo-1506794778202-cbf60668c9e1","Ο Πίτερ","👨"]
+],
+[
+["photo-1511795409834-ef04bbd61622","Το πάρτι","🎉"],
+["photo-1600210492486-724fe5c67fb0","Το σαλόνι","🛋️"],
+["photo-1556911220-bff31c812dba","Η κουζίνα","🍳"]
+]
+];
+
+const scenes=[
+{
+title:"🔧 Ένα σπίτι, τρία προβλήματα!",
+intro:"Είναι Παρασκευή. Η Έμμα έχει δεκαπέντε καλεσμένους για το Σάββατο. Αλλά έχει μόνο έξι καρέκλες, το ψυγείο δεν λειτουργεί και στη βεράντα δεν έχει φως.",
+question:"Ποιο πρόβλημα λύνεις πρώτα;",
+choices:["Οι καρέκλες","Το ψυγείο","Το φως στη βεράντα"],
+results:[
+"Η γειτόνισσα έχει δέκα καρέκλες. Της τηλεφωνείς. Τι της λες;",
+"Ο τεχνικός έχει χρόνο μόνο το Σάββατο στις επτά. Το πάρτι αρχίζει στις οκτώ!",
+"Ο ηλεκτρολόγος δεν είναι στην Ύδρα. Πώς κάνεις πάρτι χωρίς φως;"
+],
+mission:"Βρες μια λύση. Τηλεφώνησε σε κάποιον και ζήτησε βοήθεια.",
+words:[
+["λειτουργεί","it works"],
+["χαλασμένο","broken"],
+["χρειάζομαι","I need"],
+["δανείζομαι","I borrow"],
+["αρκετά","enough"],
+["μόνο","only"],
+["ο τεχνικός","technician"],
+["ο ηλεκτρολόγος","electrician"],
+["πρώτα / μετά","first / afterwards"]
+],
+twist:"Η γειτόνισσα θέλει και αυτή να έρθει στο πάρτι. Τι της λες;"
+},
+{
+title:"🏠 Μια περίεργη πρόταση",
+intro:"Ο μεσίτης τηλεφωνεί. Ένας πελάτης θέλει να νοικιάζει το σπίτι σου κάθε Αύγουστο.",
+question:"Νοικιάζεις το σπίτι σου;",
+choices:[
+"Ναι, με καλή τιμή",
+"Όχι, θέλω το σπίτι μου",
+"Εξαρτάται από τον πελάτη"
+],
+results:[
+"Ο πελάτης έχει δύο παιδιά και έναν μεγάλο σκύλο. Συμφωνείς;",
+"Ο μεσίτης προσφέρει περισσότερα χρήματα. Αλλάζεις γνώμη;",
+"Ο πελάτης θέλει να κάνει πάρτι κάθε εβδομάδα. Τι κανόνες έχεις;"
+],
+mission:"Μίλησε με τον μεσίτη για την τιμή, τους κανόνες και τα έπιπλα.",
+words:[
+["αγοράζω","I buy"],
+["πουλάω","I sell"],
+["νοικιάζω","I rent"],
+["ο ιδιοκτήτης","owner"],
+["ο μεσίτης","estate agent"],
+["ο πελάτης","client"],
+["η συμφωνία","agreement"],
+["οι κανόνες","rules"],
+["συμφωνώ","I agree"],
+["διαφωνώ","I disagree"],
+["περισσότερα χρήματα","more money"]
+],
+twist:"Ο πελάτης θέλει να μένει στο σπίτι και τον Σεπτέμβριο. Τι απαντάς;"
+},
+{
+title:"🎬 Τρεις φίλοι, τρία σχέδια",
+intro:"Η Μαρία θέλει σινεμά. Ο Νίκος θέλει ποτό. Η Ελένη θέλει φαγητό και μουσική. Όλοι έχουν χρόνο μόνο την Παρασκευή.",
+question:"Πού πηγαίνετε πρώτα;",
+choices:[
+"Στο σινεμά",
+"Για ένα ποτό",
+"Στην ταβέρνα"
+],
+results:[
+"Η ταινία αρχίζει στις εννέα. Ο Νίκος θέλει ποτό στις οκτώ. Πώς οργανώνεις τη βραδιά;",
+"Η Μαρία δεν πίνει αλκοόλ και θέλει σινεμά. Τι προτείνεις;",
+"Η ταβέρνα έχει ζωντανή μουσική. Η Ελένη θέλει να μένει εκεί όλο το βράδυ. Τι κάνεις;"
+],
+mission:"Οργάνωσε τη βραδιά. Πες πού, πότε, με ποιον και γιατί.",
+words:[
+["πρώτα","first"],
+["μετά","afterwards"],
+["πριν","before"],
+["νωρίς","early"],
+["αργά","late"],
+["μαζί","together"],
+["χωριστά","separately"],
+["τελικά","finally"],
+["η κωμωδία","comedy"],
+["η αστυνομική ταινία","crime film"],
+["η περιπέτεια","adventure film"],
+["το θρίλερ","thriller"]
+],
+twist:"Ένας φίλος δεν έχει πολλά χρήματα. Πώς περνάτε όλοι καλά;"
+},
+{
+title:"🛒 Το πάρτι με 150 ευρώ",
+intro:"Έχεις 150 ευρώ και δεκαπέντε καλεσμένους. Τι αγοράζεις;",
+question:"",
+choices:[],
+results:[],
+mission:"Πες τι αγοράζεις. Πόσα χρήματα έχεις ακόμα; Είναι αρκετό το φαγητό για όλους;",
+words:[
+["ένα μπουκάλι","one bottle"],
+["δύο μπουκάλια","two bottles"],
+["μία πίτσα","one pizza"],
+["τρεις πίτσες","three pizzas"],
+["λίγο / πολύ","a little / a lot"],
+["αρκετό φαγητό","enough food"],
+["περισσότερο","more"],
+["λιγότερο","less"],
+["πόσο κοστίζει;","how much does it cost?"]
+],
+twist:"Έρχονται τρεις επιπλέον καλεσμένοι. Έχεις αρκετό φαγητό;"
+},
+{
+title:"💬 Οι καλεσμένοι έχουν απαιτήσεις",
+intro:"Τέσσερα μηνύματα στο κινητό σου!",
+question:"Σε ποιον απαντάς πρώτα;",
+choices:[
+"Σάρα: Δεν τρώω κρέας και δεν πίνω αλκοόλ.",
+"Γιώργος: Δουλεύω μέχρι τις εννέα.",
+"Σοφί: Έρχομαι με δύο φίλους!",
+"Πίτερ: Δεν ξέρω πού είναι το σπίτι σου!"
+],
+results:[
+"Τι φαγητό και τι ποτό έχεις για τη Σάρα;",
+"Ο Γιώργος έρχεται αργά. Τι ώρα τρώτε;",
+"Τώρα έχεις δεκαεπτά καλεσμένους. Έχεις αρκετές καρέκλες;",
+"Ο Πίτερ είναι στο λιμάνι. Δώσε του οδηγίες για το σπίτι."
+],
+mission:"Απάντησε στους φίλους σου. Ο καθηγητής παίζει τους ρόλους.",
+words:[
+["σε περιμένω","I'm expecting you"],
+["δεν υπάρχει πρόβλημα","no problem"],
+["σε βολεύει;","does it suit you?"],
+["φέρνω","I bring"],
+["έρχομαι","I come"],
+["πηγαίνεις ευθεία","you go straight"],
+["στρίβεις δεξιά","you turn right"],
+["στρίβεις αριστερά","you turn left"],
+["απέναντι από","opposite"],
+["δίπλα σε","next to"]
+],
+twist:"Η Σοφί φέρνει και τον σκύλο της. Τι της λες;"
+},
+{
+title:"🔎 Το μυστήριο της κόκκινης τσάντας",
+intro:"Είναι έντεκα το βράδυ. Η μουσική παίζει. Όλοι περνάνε καλά. Ξαφνικά η Μαρία λέει: «Δεν βρίσκω την τσάντα μου!»",
+question:"Πού ψάχνεις;",
+choices:[
+"Στην κουζίνα",
+"Στο σαλόνι",
+"Στη βεράντα"
+],
+results:[
+"Βρίσκεις ένα κινητό δίπλα στο ψυγείο. Είναι του Νίκου.",
+"Βρίσκεις μια μαύρη τσάντα κάτω από τον καναπέ. Είναι της Σοφί. Η Μαρία έχει κόκκινη τσάντα!",
+"Βρίσκεις την κόκκινη τσάντα πίσω από μια γλάστρα. Μέσα έχει δύο κινητά!"
+],
+mission:"Κάνε ερωτήσεις στους καλεσμένους. Σε ποιον ανήκουν τα κινητά; Τι συμβαίνει;",
+words:[
+["εδώ / εκεί","here / there"],
+["πάνω στο τραπέζι","on the table"],
+["κάτω από την καρέκλα","under the chair"],
+["μέσα στην ντουλάπα","inside the cupboard"],
+["έξω στη βεράντα","outside on the terrace"],
+["μπροστά στον καναπέ","in front of the sofa"],
+["πίσω από την πόρτα","behind the door"],
+["δίπλα στο παράθυρο","next to the window"],
+["ανάμεσα στις καρέκλες","between the chairs"],
+["δεξιά / αριστερά","right / left"],
+["κοντά / μακριά","near / far"],
+["απέναντι","opposite"],
+["ψάχνω / βρίσκω","I look for / I find"],
+["σε ποιον ανήκει;","who does it belong to?"]
+],
+twist:"Η Μαρία έχει την τσάντα της, αλλά τώρα ο Νίκος δεν βρίσκει τα κλειδιά του!"
+}
+];
+
+const goods=[
+["🍷 Μπουκάλι κρασί",12],
+["🍕 Πίτσα",14],
+["🧀 Πιατέλα με τυριά",18],
+["🥗 Σαλάτα",8],
+["🍰 Γλυκό",15],
+["💧 Μπουκάλι νερό",2],
+["🧃 Χυμός",3],
+["💐 Λουλούδια",12],
+["🕯️ Κεριά",5]
+];
+
+let step=0;
+let answers={};
+let done={};
+let quantities=goods.map(()=>0);
+let offer=2000;
+let clues=[];
+let guests=15;
+let vocabOpen=false;
+let teacherOpen=false;
+let ending=false;
+
+function el(id){
+return document.getElementById(id);
+}
+
+function total(){
+return goods.reduce((sum,g,i)=>sum+g[1]*quantities[i],0);
+}
+
+function gallery(){
+let html='<div class="gallery">';
+photos[step].forEach(p=>{
+html+='<div class="photo">';
+html+='<img src="'+photoBase+p[0]+'?auto=format&fit=crop&w=900&q=80" alt="'+p[1]+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'block\'">';
+html+='<div class="fallback" style="display:none">'+p[2]+'</div>';
+html+='<p>'+p[1]+'</p></div>';
+});
+return html+'</div>';
+}
+
+function choose(i){
+answers[step]=i;
+done[step]=false;
+if(step===5&&!clues.includes(i))clues.push(i);
+if(step===4&&i===2)guests=17;
+render();
+}
+
+function change(i,n){
+quantities[i]=Math.max(0,quantities[i]+n);
+done[step]=false;
+render();
+}
+
+function raiseOffer(){
+offer=Math.min(8000,offer*2);
+done[step]=false;
+render();
+}
+
+function checkDone(v){
+done[step]=v;
+el("next").disabled=!v;
+}
+
+function toggleVocab(){
+vocabOpen=!vocabOpen;
+render();
+}
+
+function toggleTeacher(){
+teacherOpen=!teacherOpen;
+render();
+}
+
+function shopping(){
+let t=total();
+let html='<div class="box"><small>Διαθέσιμα χρήματα</small><div class="money">'+(150-t)+' €</div>Σύνολο: '+t+' €<br>Καλεσμένοι: '+guests+'</div>';
+
+goods.forEach((g,i)=>{
+html+='<div class="product"><span>'+g[0]+'<br><small>'+g[1]+' €</small></span><button onclick="change('+i+',-1)">−</button><b>'+quantities[i]+'</b><button onclick="change('+i+',1)">+</button></div>';
+});
+
+html+='<div class="box">'+(t>150?'Δεν έχεις αρκετά χρήματα! Τι δεν αγοράζεις;':'Έχεις '+guests+' καλεσμένους. Είναι αρκετά αυτά που αγοράζεις;')+'</div>';
+return html;
+}
+
+function render(){
+
+if(ending){
+el("counter").textContent="Ολοκλήρωση";
+el("bar").style.width="100%";
+el("scene").innerHTML=
+'<h2>🎉 Το πάρτι τελειώνει!</h2>'+
+'<p>Όλοι περνάνε πολύ καλά. Η Μαρία έχει την τσάντα της και η Έμμα έχει πολλές καινούργιες ιστορίες!</p>'+
+'<div class="speak"><b>Τελική συζήτηση</b><p>Ποιο είναι το μεγαλύτερο πρόβλημα; Ποια λύση σου αρέσει περισσότερο; Πώς οργανώνεις εσύ ένα πάρτι στην Ύδρα;</p></div>'+
+'<button onclick="restart()">↻ Νέο παιχνίδι</button>';
+el("next").classList.add("hidden");
+el("back").classList.add("hidden");
+return;
+}
+
+let s=scenes[step];
+let selected=answers[step];
+let ready=selected!==undefined||step===3;
+
+el("counter").textContent="Σκηνή "+(step+1)+" από "+scenes.length;
+el("bar").style.width=((step+1)/scenes.length*100)+"%";
+
+let html='<h2>'+(step+1)+'. '+s.title+'</h2>';
+html+=gallery();
+html+='<p>'+s.intro+'</p>';
+
+if(step===1){
+html+='<div class="box"><small>Η προσφορά του μεσίτη</small><div class="money">'+offer+' €</div>Για έναν μήνα.<br><button onclick="raiseOffer()" '+(offer===8000?'disabled':'')+'>Περισσότερα χρήματα</button></div>';
+}
+
+if(s.question)html+='<h3>'+s.question+'</h3>';
+
+s.choices.forEach((c,i)=>{
+html+='<button class="choice '+(selected===i?'selected':'')+'" onclick="choose('+i+')">'+c+'</button>';
+});
+
+if(selected!==undefined&&step!==5){
+html+='<div class="box">'+s.results[selected]+'</div>';
+}
+
+if(step===3)html+=shopping();
+
+if(step===4&&guests===17){
+html+='<div class="box">Καλεσμένοι: 17<br>Χρειάζεσαι περισσότερο φαγητό;<br><button onclick="goShopping()">Πίσω στις αγορές</button></div>';
+}
+
+if(step===5&&clues.length){
+html+='<div class="box"><b>Τα στοιχεία σου: '+clues.length+' / 3</b>';
+clues.forEach(i=>html+='<p>• '+s.results[i]+'</p>');
+html+='</div>';
+
+if(clues.length===3){
+html+='<div class="teacher"><b>Η λύση του μυστηρίου!</b><p>Η Σοφί έχει το ίδιο κινητό με τη Μαρία. Η Μαρία βάζει κατά λάθος και τα δύο κινητά στην τσάντα της!</p></div>';
+}else{
+html+='<p>Ψάξε και στα άλλα δωμάτια!</p>';
+}
+}
+
+if(step===5&&clues.length<3)ready=false;
+
+if(ready){
+html+='<div class="speak"><b>🎤 Αποστολή ομιλίας</b><p>'+s.mission+'</p><label><input type="checkbox" '+(done[step]?'checked':'')+' onchange="checkDone(this.checked)"> Ολοκληρώνω την αποστολή.</label></div>';
+}
+
+html+='<button onclick="toggleVocab()">📖 '+(vocabOpen?'Κρύψε':'Δείξε')+' το σκονάκι</button>';
+
+if(vocabOpen){
+html+='<table><tr><th>Ελληνικά</th><th>English</th></tr>';
+s.words.forEach(w=>html+='<tr><td>'+w[0]+'</td><td>'+w[1]+'</td></tr>');
+html+='</table>';
+}
+
+html+='<br><button onclick="toggleTeacher()">🎓 Κάρτα καθηγητή</button>';
+
+if(teacherOpen){
+html+='<div class="teacher"><b>Ανατροπή!</b><p>'+s.twist+'</p></div>';
+}
+
+el("scene").innerHTML=html;
+el("back").disabled=step===0;
+el("next").disabled=!done[step];
+el("next").textContent=step===5?"Ολοκλήρωση ✓":"Συνέχεια →";
+}
+
+function goShopping(){
+step=3;
+done[3]=false;
+vocabOpen=false;
+teacherOpen=false;
+render();
+window.scrollTo(0,0);
+}
+
+function move(n){
+if(n===1&&!done[step])return;
+if(step===5&&n===1){
+ending=true;
+render();
+return;
+}
+step=Math.max(0,Math.min(5,step+n));
+vocabOpen=false;
+teacherOpen=false;
+render();
+window.scrollTo(0,0);
+}
+
+function restart(){
+step=0;
+answers={};
+done={};
+quantities=goods.map(()=>0);
+offer=2000;
+clues=[];
+guests=15;
+ending=false;
+vocabOpen=false;
+teacherOpen=false;
+el("next").classList.remove("hidden");
+el("back").classList.remove("hidden");
+render();
+}
+
+render();
+
+</script>
+</body>
+</html>
