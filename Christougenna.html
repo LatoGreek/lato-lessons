@@ -1,0 +1,653 @@
+
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Χριστούγεννα στο βουνό</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px 15px;
+    background: linear-gradient(135deg, #e5eee8, #faf3e6);
+    font-family: Arial, sans-serif;
+    color: #29372f;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 22px;
+    box-shadow: 0 8px 35px #00000012;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.decoration {
+    font-size: 45px;
+}
+
+h1 {
+    color: #24543b;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #777;
+    font-size: 17px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.progress {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 28px;
+}
+
+.segment {
+    height: 7px;
+    flex: 1;
+    background: #e5e9e5;
+    border-radius: 10px;
+}
+
+.segment.active {
+    background: #387653;
+}
+
+.scene-icon {
+    text-align: center;
+    font-size: 65px;
+    padding: 20px;
+    background: #f0f5ef;
+    border-radius: 15px;
+    margin-bottom: 22px;
+}
+
+h2 {
+    color: #24543b;
+    font-size: 26px;
+}
+
+.story {
+    font-size: 21px;
+    line-height: 1.7;
+}
+
+.dialogue {
+    background: #f4f6f2;
+    border-left: 4px solid #387653;
+    padding: 18px;
+    border-radius: 8px;
+    font-size: 21px;
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+.question {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 25px 0 15px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 14px;
+    text-align: left;
+    background: white;
+    color: #29372f;
+    border: 2px solid #dfe5df;
+    padding: 16px;
+    font-size: 20px;
+    line-height: 1.5;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.option:hover {
+    background: #f0f6ef;
+    border-color: #387653;
+}
+
+.option.selected {
+    background: #e3f0e5;
+    border-color: #387653;
+}
+
+.letter {
+    flex-shrink: 0;
+    background: #edf0ed;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.selected .letter {
+    background: #387653;
+    color: white;
+}
+
+.extra {
+    display: none;
+    margin-top: 25px;
+    padding: 22px;
+    background: #fff7e6;
+    border-radius: 12px;
+    border-left: 4px solid #c99a45;
+}
+
+.extra h3 {
+    margin-top: 0;
+    color: #906927;
+    font-size: 20px;
+}
+
+.extra p {
+    font-size: 20px;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.nav-button {
+    padding: 13px 24px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: #24543b;
+    color: white;
+}
+
+.nav-button.secondary {
+    background: #ecefec;
+    color: #345140;
+}
+
+.nav-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.finish {
+    text-align: center;
+    padding: 25px 0;
+}
+
+.finish p {
+    font-size: 21px;
+    line-height: 1.7;
+}
+
+.finish h2 {
+    font-size: 32px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .story, .option, .dialogue {
+        font-size: 18px;
+    }
+
+    .progress-info {
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div class="decoration">🎄 ❄️ 🎁</div>
+    <h1>Χριστούγεννα στο βουνό</h1>
+    <div class="subtitle">
+        Μια διαδραστική ιστορία – Α2 με στοιχεία Β1
+    </div>
+</header>
+
+<div id="game">
+
+    <div class="progress-info">
+        <span id="episode"></span>
+        <span id="counter"></span>
+    </div>
+
+    <div class="progress" id="progress"></div>
+
+    <div id="sceneIcon" class="scene-icon"></div>
+
+    <h2 id="sceneTitle"></h2>
+
+    <p class="story" id="story"></p>
+
+    <div class="dialogue" id="dialogue"></div>
+
+    <div class="question" id="question"></div>
+
+    <div id="options"></div>
+
+    <div class="extra" id="extra">
+        <h3>💬 Συνεχίζουμε προφορικά</h3>
+        <div id="extraText"></div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-button secondary"
+                id="back" onclick="previousScene()">
+            ← Πίσω
+        </button>
+
+        <button class="nav-button"
+                id="next" onclick="nextScene()">
+            Συνέχεια →
+        </button>
+    </div>
+
+</div>
+
+<div id="finish" class="finish" hidden>
+    <div style="font-size:75px">🎄🥂🎁</div>
+
+    <h2>Καλά Χριστούγεννα!</h2>
+
+    <p>
+        Μπράβο! Ολοκλήρωσες την ιστορία.
+        Τα Χριστούγεννα της Άννας δεν ήταν
+        ακριβώς όπως τα σχεδίασε,
+        αλλά πέρασε πολύ όμορφα με τους φίλους της!
+    </p>
+
+    <div class="extra" style="display:block;text-align:left">
+        <h3>💬 Ας θυμηθούμε την ιστορία</h3>
+
+        <p>Πού πέρασε τα Χριστούγεννα η Άννα;</p>
+        <p>Τι αγόρασε για τους φίλους της;</p>
+        <p>Τι πρόβλημα είχε το πρωί των Χριστουγέννων;</p>
+        <p>Τι είχε μέσα το δώρο της;</p>
+        <p>Τι θα κάνει του χρόνου;</p>
+    </div>
+
+    <br>
+
+    <button class="nav-button" onclick="restart()">
+        ↻ Από την αρχή
+    </button>
+</div>
+
+</div>
+
+<script>
+
+const scenes = [
+
+    {
+        icon: "🏔️ 🏡 ❄️",
+        title: "1. Επιτέλους στην Ελλάδα!",
+
+        story:
+        "Η Άννα έφτασε από την Ολλανδία πριν από δύο μέρες. Θα περάσει τα Χριστούγεννα στο σπίτι της στο βουνό. Τηλεφωνεί στη φίλη της, τη Μαρία.",
+
+        dialogue:
+        "Μαρία: Καλώς ήρθες! Τι θα κάνεις τα Χριστούγεννα;",
+
+        question:
+        "Είσαι η Άννα. Τι απαντάς;",
+
+        options: [
+            "Θα καλέσω φίλους στο σπίτι.",
+            "Θα πάμε όλοι σε μια ταβέρνα.",
+            "Δεν έχω ακόμα σχέδια."
+        ],
+
+        extra: [
+            "Πότε ήρθες;",
+            "Πώς ήταν το ταξίδι;",
+            "Πόσες μέρες θα μείνεις;"
+        ]
+    },
+
+    {
+        icon: "🍽️ 🥗 🍷",
+        title: "2. Το χριστουγεννιάτικο τραπέζι",
+
+        story:
+        "Η Άννα αποφασίζει να καλέσει πέντε φίλους στο σπίτι. Δεν θέλει όμως να περάσει όλη τη μέρα στην κουζίνα.",
+
+        dialogue:
+        "Μαρία: Τι σκέφτεσαι να μαγειρέψεις;",
+
+        question:
+        "Διάλεξε τι θα ετοιμάσεις.",
+
+        options: [
+            "Κρέας με πατάτες και σαλάτα.",
+            "Μια πίτα και μερικούς μεζέδες.",
+            "Θα αγοράσω έτοιμο φαγητό."
+        ],
+
+        extra: [
+            "Τι πρέπει να αγοράσεις;",
+            "Τι έχεις ήδη στο ψυγείο;",
+            "Τι θέλεις να φέρει η Μαρία;"
+        ]
+    },
+
+    {
+        icon: "🎁 🛍️ 🎄",
+        title: "3. Το πρόβλημα με τα δώρα",
+
+        story:
+        "Πέρσι η Άννα πήρε κρασί στον Γιώργο και ένα βιβλίο στην Ελένη. Φέτος δεν ξέρει τι να τους πάρει.",
+
+        dialogue:
+        "Μαρία: Γιατί δεν αγοράζει ο καθένας μόνο ένα δώρο μέχρι 15 ευρώ;",
+
+        question:
+        "Ποιο δώρο θα αγοράσεις;",
+
+        options: [
+            "Ένα ωραίο κερί.",
+            "Ένα κουτί με ελληνικά γλυκά.",
+            "Ένα ζευγάρι ζεστές κάλτσες.",
+            "Κάτι άλλο."
+        ],
+
+        extra: [
+            "Γιατί διάλεξες αυτό το δώρο;",
+            "Τι δώρα αγόρασες πέρσι;",
+            "Τι δώρο θα ήθελες να πάρεις;"
+        ]
+    },
+
+    {
+        icon: "📞 🪑 🍽️",
+        title: "4. Δύο επιπλέον επισκέπτες",
+
+        story:
+        "Είναι 24 Δεκεμβρίου. Η Μαρία τηλεφωνεί. Ο αδερφός της ήρθε από την Αθήνα με τη γυναίκα του.",
+
+        dialogue:
+        "Μαρία: Μπορούν να έρθουν κι αυτοί αύριο;",
+
+        question:
+        "Τι θα της πεις;",
+
+        options: [
+            "Φυσικά! Αλλά πρέπει να αγοράσω κι άλλο φαγητό.",
+            "Ναι, αλλά να φέρουν κάτι να φάμε.",
+            "Δυστυχώς, δεν έχω αρκετό χώρο."
+        ],
+
+        extra: [
+            "Έχεις έξι καρέκλες και τώρα θα είστε οκτώ.",
+            "Πώς θα λύσεις το πρόβλημα;",
+            "Τι θα ζητήσεις από τη Μαρία;"
+        ]
+    },
+
+    {
+        icon: "❄️ 💡 🕯️",
+        title: "5. Μια δυσάρεστη έκπληξη",
+
+        story:
+        "Το πρωί των Χριστουγέννων όλα είναι άσπρα. Χιόνισε τη νύχτα. Η Άννα θέλει να φτιάξει καφέ, αλλά δεν έχει ρεύμα!",
+
+        dialogue:
+        "Μαρία: Ούτε εμείς έχουμε ρεύμα. Τι θα κάνουμε;",
+
+        question:
+        "Ποια λύση προτιμάς;",
+
+        options: [
+            "Θα ακυρώσουμε το τραπέζι.",
+            "Θα περιμένουμε να έρθει το ρεύμα.",
+            "Θα ανάψουμε το τζάκι και θα φάμε ό,τι έχουμε έτοιμο."
+        ],
+
+        extra: [
+            "Τι μπορείς να προσφέρεις στους φίλους σου χωρίς να μαγειρέψεις;",
+            "Τι δεν μπορείς να κάνεις χωρίς ρεύμα;",
+            "Σου έχει συμβεί ποτέ κάτι παρόμοιο;"
+        ]
+    },
+
+    {
+        icon: "🎁 🎁 🎁",
+        title: "6. Ένα μυστηριώδες δώρο",
+
+        story:
+        "Οι φίλοι τελικά έρχονται. Κάθονται κοντά στο τζάκι, τρώνε, μιλάνε και γελάνε. Ήρθε η ώρα για τα δώρα.",
+
+        dialogue:
+        "Μαρία: Διάλεξε ένα κουτί!",
+
+        question:
+        "Ποιο κουτί θέλεις να ανοίξεις;",
+
+        options: [
+            "Το μικρό κόκκινο κουτί.",
+            "Το μεγάλο πράσινο κουτί.",
+            "Το βαρύ χρυσό κουτί."
+        ],
+
+        extra: [
+            "Τι νομίζεις ότι έχει μέσα;",
+            "Τι θα ήθελες να έχει;",
+            "Τι δεν θα ήθελες να βρεις μέσα;"
+        ]
+    },
+
+    {
+        icon: "🕯️ 🔦 🍫",
+        title: "7. Το τέλος της ιστορίας",
+
+        story:
+        "Η Άννα ανοίγει το δώρο της. Μέσα έχει δύο κεριά, σπίρτα, έναν φακό και σοκολάτα. Όλοι αρχίζουν να γελάνε. Ξαφνικά έρχεται το ρεύμα!",
+
+        dialogue:
+        "Άννα: Επιτέλους! Να ανοίξω την τηλεόραση;",
+
+        question:
+        "Πώς θέλεις να τελειώσει η ιστορία;",
+
+        options: [
+            "Όχι! Περνάμε πολύ ωραία έτσι.",
+            "Ναι! Θα δούμε μια χριστουγεννιάτικη ταινία.",
+            "Θα βάλουμε μουσική και θα χορέψουμε."
+        ],
+
+        extra: [
+            "Πώς πέρασε τελικά η Άννα;",
+            "Τι θα κάνει διαφορετικά του χρόνου;",
+            "Εσύ πώς προτιμάς να περνάς τα Χριστούγεννα;"
+        ]
+    }
+
+];
+
+let current = 0;
+let answers = {};
+
+function render() {
+
+    const scene = scenes[current];
+
+    document.getElementById("episode").textContent =
+        `Επεισόδιο ${current + 1} από ${scenes.length}`;
+
+    document.getElementById("counter").textContent =
+        `${Object.keys(answers).length} / ${scenes.length} επιλογές`;
+
+    const progress = document.getElementById("progress");
+    progress.innerHTML = "";
+
+    scenes.forEach((s, i) => {
+        const segment = document.createElement("div");
+        segment.className =
+            "segment" + (i <= current ? " active" : "");
+        progress.appendChild(segment);
+    });
+
+    document.getElementById("sceneIcon").textContent =
+        scene.icon;
+
+    document.getElementById("sceneTitle").textContent =
+        scene.title;
+
+    document.getElementById("story").textContent =
+        scene.story;
+
+    document.getElementById("dialogue").textContent =
+        scene.dialogue;
+
+    document.getElementById("question").textContent =
+        scene.question;
+
+    const options = document.getElementById("options");
+    options.innerHTML = "";
+
+    scene.options.forEach((option, i) => {
+
+        const button = document.createElement("button");
+
+        button.className =
+            "option" + (answers[current] === i
+            ? " selected" : "");
+
+        button.setAttribute(
+            "aria-pressed",
+            answers[current] === i
+        );
+
+        const letter = document.createElement("span");
+        letter.className = "letter";
+        letter.textContent = ["Α", "Β", "Γ", "Δ"][i];
+
+        const text = document.createElement("span");
+        text.textContent = option;
+
+        button.appendChild(letter);
+        button.appendChild(text);
+
+        button.onclick = () => {
+            answers[current] = i;
+            render();
+        };
+
+        options.appendChild(button);
+    });
+
+    const extra = document.getElementById("extra");
+    const extraText = document.getElementById("extraText");
+
+    extra.style.display =
+        answers[current] !== undefined ? "block" : "none";
+
+    extraText.innerHTML = "";
+
+    scene.extra.forEach(question => {
+        const p = document.createElement("p");
+        p.textContent = question;
+        extraText.appendChild(p);
+    });
+
+    document.getElementById("back").disabled =
+        current === 0;
+
+    const next = document.getElementById("next");
+
+    next.disabled = answers[current] === undefined;
+
+    next.textContent =
+        current === scenes.length - 1
+        ? "Ολοκλήρωση ✓"
+        : "Συνέχεια →";
+}
+
+function nextScene() {
+
+    if (answers[current] === undefined) return;
+
+    if (current < scenes.length - 1) {
+        current++;
+        render();
+    } else {
+        document.getElementById("game").hidden = true;
+        document.getElementById("finish").hidden = false;
+    }
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+function previousScene() {
+
+    if (current > 0) {
+        current--;
+        render();
+        window.scrollTo({top: 0, behavior: "smooth"});
+    }
+}
+
+function restart() {
+
+    current = 0;
+    answers = {};
+
+    document.getElementById("game").hidden = false;
+    document.getElementById("finish").hidden = true;
+
+    render();
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+render();
+
+</script>
+
+</body>
+</html>
